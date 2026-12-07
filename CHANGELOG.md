@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.0.1a6](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/tree/0.0.1a6) (2026-12-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/compare/0.0.1a5...0.0.1a6)
+
+**Closed issues:**
+
+- CI installs dependencies from git branches [\#6](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/issues/6)
+
+**Merged pull requests:**
+
+- ci: install the dependencies from PyPI, not from git branches [\#8](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/pull/8) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a5](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/tree/0.0.1a5) (2026-12-07)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/compare/0.0.1a4...0.0.1a5)
