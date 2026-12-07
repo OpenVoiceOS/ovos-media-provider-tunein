@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.0.1a5](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/tree/0.0.1a5) (2026-12-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/compare/0.0.1a4...0.0.1a5)
+
+**Merged pull requests:**
+
+- fix: allow ovos-plugin-manager 3 [\#5](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/pull/5) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.1a4](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/tree/0.0.1a4) (2026-08-13)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/compare/0.0.1a3...0.0.1a4)
+
 ## [0.0.1a3](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/tree/0.0.1a3) (2026-08-02)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/compare/0.0.1a2...0.0.1a3)
