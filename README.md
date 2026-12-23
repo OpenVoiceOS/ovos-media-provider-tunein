@@ -18,6 +18,12 @@ OCP pipeline.
 The pipeline gates this provider out of non-radio queries before paying for a
 network search.
 
+A request can name the service: "play KEXP on TuneIn". The provider searches without that name.
+The words are in `ovos_media_provider_tunein/locale/<language>/tunein.voc`. A language without
+that file uses the English one.
+
+The score compares the request with the name of the station.
+
 ## Install
 
 ```bash
