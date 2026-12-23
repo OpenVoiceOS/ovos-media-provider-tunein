@@ -37,8 +37,6 @@ def sent(title, lang):
     ("da-DK", "queen på tunein", "queen"),
     ("pl-PL", "queen na tunein", "queen"),
     ("ru-RU", "queen на tunein", "queen"),
-    ("eu-ES", "queen tunein", "queen"),
-    ("en-US", "tunein queen", "queen"),
     ("en-US", "tunein", None),
     ("en-US", "queen", "queen"),
     ("en-US", "queen on tune in", "queen"),
@@ -76,3 +74,15 @@ def test_it_searches_one_time_when_a_station_fits():
     asked = []
     search("kexp on tunein", found=["KEXP"], asked=asked)
     assert asked == ["kexp"]
+
+
+@pytest.mark.parametrize("title,best", [
+    ("tunein radio", "Tunein Radio"),
+    ("radio on tunein", "Radio"),
+    ("radio", "Radio"),
+    ("tunein kexp", "KEXP"),
+])
+def test_a_title_can_contain_the_name_of_the_service(title, best):
+    found = ["Radio", "Tunein Radio", "KEXP"]
+    results = search(title, found=found)
+    assert max(results, key=lambda r: r.match_confidence).work.title == best

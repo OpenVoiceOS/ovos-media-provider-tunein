@@ -12,7 +12,7 @@ mapping a live linear radio stream into a ``mediavocab.Release`` with
 routing/filtering shim over that public search API.
 """
 from os.path import dirname, join
-from typing import ClassVar, List, Optional, Set
+from typing import ClassVar, Dict, List, Optional, Set
 
 from ovos_spec_tools.resources import LocaleResources
 from ovos_utils.log import LOG
@@ -47,11 +47,21 @@ class TuneInMediaProvider(MediaProvider):
         # cheap; overridable via plugin config.
         self.enrich: bool = bool(self.config.get("enrich", False))
 
-    def _without_service(self, title: str, lang: str) -> str:
-        """``title`` without the name of the service: "queen on tunein" -> "queen"."""
+    def _queries(self, title: str, lang: str) -> List[str]:
+        """The texts to compare with a result: "queen on tunein" gives ["queen"].
+
+        Without a preposition the name can be a part of the title, so "tunein radio"
+        gives itself and "radio". Nothing for the name alone.
+        """
         # a language without the file uses the English one: it is a brand name
         voc_lang = lang if self._locale.voc_list("tunein", lang) else "en-US"
-        return " ".join(self._locale.remove_voc(title, "tunein", voc_lang).split())
+        title = " ".join(title.split())
+        short = " ".join(self._locale.remove_voc(title, "tunein", voc_lang).split())
+        with_preposition = tuple(f" {s}" for s in self._locale.voc_list("tunein", voc_lang)
+                                 if s != "tunein")
+        if not short or title.lower().endswith(with_preposition):
+            return [short] if short else []
+        return list(dict.fromkeys((title, short)))
 
     def search(self, signals: Signals, lang: str = "en-us", *,
                supported_playback_types: Optional[Set[str]] = None,
@@ -69,24 +79,28 @@ class TuneInMediaProvider(MediaProvider):
         When no result fits, the search runs again with the name of the service in it:
         for some names TuneIn finds the station only then.
         """
-        query = self._without_service(signals.title or "", lang)
-        if not query:
+        queries = self._queries(signals.title or "", lang)
+        if not queries:
             return []
 
-        releases: List[Release] = []
+        found: Dict[str, Release] = {}
         try:
-            for text in dict.fromkeys((query, " ".join(signals.title.split()))):
+            for text in dict.fromkeys((*queries, " ".join(signals.title.split()))):
                 for station in TuneIn.search(text, enrich=self.enrich):
                     try:
                         release = station.to_release()
                         # not 1.0: a song can have the name of a station
-                        release.match_confidence = 0.9 * fuzzy_ratio(query, release.work.title)
-                        releases.append(release)
+                        # one point less for the second text: on a tie the full title wins
+                        release.match_confidence = max(
+                            0.0, *(0.9 * fuzzy_ratio(q, release.work.title) - i / 100
+                                   for i, q in enumerate(queries)))
+                        found.setdefault(release.uri, release)
                     except Exception:
                         LOG.exception("Failed to convert TuneIn station to Release")
-                if any(r.match_confidence >= MIN_CONFIDENCE for r in releases):
+                if text == queries[-1] and any(
+                        r.match_confidence >= MIN_CONFIDENCE for r in found.values()):
                     break
         except Exception:
-            LOG.exception(f"TuneIn search failed for query: {query!r}")
+            LOG.exception(f"TuneIn search failed for {signals.title!r}")
             return []
-        return releases
+        return list(found.values())
