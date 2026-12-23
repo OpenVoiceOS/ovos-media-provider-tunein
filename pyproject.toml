@@ -9,7 +9,7 @@ description = "OVOS MediaProvider plugin for TuneIn (replaces ovos-skill-tunein)
 readme = "README.md"
 license = { text = "Apache-2.0" }
 authors = [{ name = "jarbasAI", email = "jarbasai@mailfence.com" }]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 keywords = ["ovos", "ocp", "media", "tunein", "radio", "mediaprovider", "plugin"]
 classifiers = [
     "Intended Audience :: Developers",
@@ -18,7 +18,8 @@ classifiers = [
 ]
 dependencies = [
     "mediavocab>=1.0.0",
-    "ovos-plugin-manager>=2.7.0a1",
+    "ovos-plugin-manager>=2.8.0a1",
+    "ovos-utils>=0.2.1",
     "tunein>=0.1.0a1",
 ]
 
