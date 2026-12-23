@@ -58,3 +58,21 @@ def test_the_name_of_the_station_gives_the_score():
 
 def test_it_serves_radio():
     assert TuneInMediaProvider.SERVED_MEDIA == {MediaType.RADIO}
+
+
+def test_it_searches_again_with_the_name_when_nothing_fits():
+    """Recorded: TuneIn finds this station only with "auf tunein" in the search."""
+    answers = {"deutschlandfunk": ["Hintergrund Politik", "Weltzeit"],
+               "deutschlandfunk auf tunein": ["Deutschlandfunk Nova"]}
+    with patch("ovos_media_provider_tunein.TuneIn.search", side_effect=lambda query, enrich: [
+            MagicMock(to_release=lambda name=name: Release(
+                work=Work(title=name, media_type=MediaType.RADIO), uri=f"http://{name}"))
+            for name in answers[query]]):
+        found = TuneInMediaProvider().search(Signals(title="deutschlandfunk auf tunein"), "de-DE")
+    assert max(found, key=lambda r: r.match_confidence).work.title == "Deutschlandfunk Nova"
+
+
+def test_it_searches_one_time_when_a_station_fits():
+    asked = []
+    search("kexp on tunein", found=["KEXP"], asked=asked)
+    assert asked == ["kexp"]
