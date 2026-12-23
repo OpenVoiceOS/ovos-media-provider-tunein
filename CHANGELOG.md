@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.0.1a7](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/tree/0.0.1a7) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/compare/0.0.1a6...0.0.1a7)
+
+**Closed issues:**
+
+- The ovos-plugin-manager floor admits a version with no MediaProvider template [\#7](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/issues/7)
+
+**Merged pull requests:**
+
+- fix: raise the ovos-plugin-manager floor to 2.8.0a1 [\#10](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/pull/10) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a6](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/tree/0.0.1a6) (2026-12-07)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/compare/0.0.1a5...0.0.1a6)
