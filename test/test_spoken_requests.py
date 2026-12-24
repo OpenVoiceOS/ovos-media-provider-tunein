@@ -102,6 +102,13 @@ def test_a_title_can_contain_the_name_of_the_service(title, best):
     ("pl-PL", "radio na tunein"), ("pl-PL", "radiostację na tunein"),
     ("pt-PT", "a rádio no tunein"), ("pt-BR", "o rádio no tunein"),
     ("ru-RU", "радио на tunein"), ("ru-RU", "радиостанцию на tunein"),
+    # speech recognition can write the name of the service as two words
+    ("en-US", "tune in radio"), ("en-US", "tune-in radio"),
+    ("en-US", "a radio on tunein"),
+    ("ca-ES", "una ràdio en tunein"), ("da-DK", "en radio på tunein"),
+    ("de-DE", "ein Radio auf tunein"), ("es-ES", "una radio en tunein"),
+    ("fr-FR", "une radio sur tunein"), ("it-IT", "una radio su tunein"),
+    ("nl-NL", "een radio op tunein"), ("pt-PT", "uma rádio no tunein"),
 ])
 def test_a_request_for_any_radio_does_not_search_by_name(lang, title):
     asked = []
