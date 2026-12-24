@@ -66,18 +66,22 @@ This is the reason for the second search in the `queen on tunein` row.
 
 ## The score
 
-The score compares the text of the request with the title of the result.
+The score compares the title without the name of TuneIn with the title of the result.
 It is 0.9 times the text similarity (`mediavocab.text.fuzzy_ratio`), so the highest score is 0.9.
 The provider takes 0.9 and not 1.0, because a song can have the name of a station.
 
-When the provider has two texts, the score of the second text is 0.01 lower.
+For a title such as `tunein jazz`, the provider compares both `tunein jazz` and `jazz`.
+The score of the second text, `jazz`, is 0.01 lower.
 The result keeps the higher of the two scores.
+For `queen on tunein`, the provider compares only `queen`, also after the second search.
 
 The pipeline multiplies the score by 100.
-By default, it drops a result below 50 (`min_score`).
+The default configuration of OpenVoiceOS sets `min_score` to 40, and the pipeline drops a result below it.
+Without that key, the limit is 50.
 
-The pipeline can also search without a radio word at the start or the end of the request.
-It takes 5 points off the results of that second search.
+The pipeline can also search without the media word at the start or the end of the request.
+That word is a radio word for a radio request and a news word for a news request.
+The pipeline takes 5 points off the results of that second search.
 
 ## What a result holds
 
@@ -104,7 +108,7 @@ Thus `enrich` helps only code that reads the `Release` objects.
 
 - A broad search is slow. The client gets the streams of each station one after the other ([issue 9](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/issues/9)).
 - The pipeline waits 15 seconds by default (`max_timeout`). It drops the results of a search that is not complete after that time.
-- The pipeline reads at most 50 results from one provider. A broad search can thus lose a station with a high score.
+- The pipeline reads at most 50 results from each call to `search`. A broad search can thus lose a station with a high score.
 - When TuneIn sends a current track or show, the score compares the request with that text, not with the station name.
 - When a search fails, the provider writes the error to the log and returns no result.
 

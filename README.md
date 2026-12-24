@@ -76,7 +76,7 @@ for release in provider.search(query, lang="en-US"):
 
 ## Credits
 
-- [TigreGotico/tunein](https://github.com/TigreGotico/tunein) is the TuneIn client that does the requests.
+- [LeMetadatarr/tunein](https://github.com/LeMetadatarr/tunein) is the TuneIn client that does the requests.
 - [TigreGotico/mediavocab](https://github.com/TigreGotico/mediavocab) gives the `Signals` and `Release` types.
 
 ## License

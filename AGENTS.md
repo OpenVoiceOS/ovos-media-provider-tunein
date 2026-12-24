@@ -19,7 +19,7 @@ An OVOS media provider plugin that gives TuneIn radio streams to the OCP pipelin
 uv venv
 uv pip install --python .venv/bin/python --prerelease=allow -e '.[test]'
 .venv/bin/python -m pytest test/        # build_tests.yml and coverage.yml
-uvx ruff@0.15.22 check .                # lint.yml, which reports and does not fail
+uvx ruff@0.15.22 check .                # lint.yml: ruff only reports, but actionlint findings fail the job
 python3 docs/check_examples.py          # tables in README.md and docs/
 ```
 
