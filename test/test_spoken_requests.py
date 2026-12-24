@@ -77,12 +77,41 @@ def test_it_searches_one_time_when_a_station_fits():
 
 
 @pytest.mark.parametrize("title,best", [
-    ("tunein radio", "Tunein Radio"),
-    ("radio on tunein", "Radio"),
-    ("radio", "Radio"),
+    ("tunein jazz", "Tunein Jazz"),
+    ("jazz on tunein", "Jazz"),
+    ("jazz", "Jazz"),
     ("tunein kexp", "KEXP"),
 ])
 def test_a_title_can_contain_the_name_of_the_service(title, best):
-    found = ["Radio", "Tunein Radio", "KEXP"]
+    found = ["Jazz", "Tunein Jazz", "KEXP"]
     results = search(title, found=found)
     assert max(results, key=lambda r: r.match_confidence).work.title == best
+
+
+@pytest.mark.parametrize("lang,title", [
+    ("en-US", "radio on tunein"), ("en-US", "the radio on tunein"),
+    ("en-US", "a radio station on tunein"), ("en-US", "tunein radio"), ("en-US", "the radio"),
+    ("ca-ES", "la ràdio en tunein"), ("ca-ES", "la radio en tunein"),
+    ("da-DK", "radioen på tunein"),
+    ("de-DE", "das Radio auf tunein"), ("de-DE", "einen Radiosender auf tunein"),
+    ("es-ES", "la radio en tunein"), ("es-ES", "una emisora de radio en tunein"),
+    ("fr-FR", "la radio sur tunein"),
+    ("gl-ES", "a radio en tunein"),
+    ("it-IT", "la radio su tunein"), ("it-IT", "una stazione radio su tunein"),
+    ("nl-NL", "de radio op tunein"),
+    ("pl-PL", "radio na tunein"), ("pl-PL", "radiostację na tunein"),
+    ("pt-PT", "a rádio no tunein"), ("pt-BR", "o rádio no tunein"),
+    ("ru-RU", "радио на tunein"), ("ru-RU", "радиостанцию на tunein"),
+])
+def test_a_request_for_any_radio_does_not_search_by_name(lang, title):
+    asked = []
+    assert search(title, lang, found=["Radio On"], asked=asked) == []
+    assert asked == []
+
+
+@pytest.mark.parametrize("lang,title,query", [
+    ("en-US", "radio paradise on tunein", "radio paradise"),
+    ("pt-PT", "rádio comercial no tunein", "rádio comercial"),
+])
+def test_a_station_with_radio_in_its_name_is_searched(lang, title, query):
+    assert sent(title, lang) == query

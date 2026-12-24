@@ -50,8 +50,9 @@ class TuneInMediaProvider(MediaProvider):
     def _queries(self, title: str, lang: str) -> List[str]:
         """The texts to compare with a result: "queen on tunein" gives ["queen"].
 
-        Without a preposition the name can be a part of the title, so "tunein radio"
-        gives itself and "radio". Nothing for the name alone.
+        Without a preposition the name can be a part of the title, so "tunein jazz"
+        gives itself and "jazz". Nothing for the name alone, or for a request that names
+        no station, as "the radio on tunein".
         """
         # a language without the file uses the English one: it is a brand name
         voc_lang = lang if self._locale.voc_list("tunein", lang) else "en-US"
@@ -59,6 +60,8 @@ class TuneInMediaProvider(MediaProvider):
         short = " ".join(self._locale.remove_voc(title, "tunein", voc_lang).split())
         with_preposition = tuple(f" {s}" for s in self._locale.voc_list("tunein", voc_lang)
                                  if s != "tunein")
+        if self._locale.voc_match(short, "radio", voc_lang, exact=True):
+            return []
         if not short or title.lower().endswith(with_preposition):
             return [short] if short else []
         return list(dict.fromkeys((title, short)))
