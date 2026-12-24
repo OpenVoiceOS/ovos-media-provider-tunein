@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.1a10](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/tree/0.0.1a10) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/compare/0.0.1a9...0.0.1a10)
+
+**Merged pull requests:**
+
+- fix: "a radio" and "tune in radio" name no station [\#13](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/pull/13) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a9](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/tree/0.0.1a9) (2026-12-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/compare/0.0.1a8...0.0.1a9)
