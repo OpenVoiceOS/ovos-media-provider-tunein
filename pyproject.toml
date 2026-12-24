@@ -17,8 +17,9 @@ classifiers = [
     "Programming Language :: Python :: 3",
 ]
 dependencies = [
-    "mediavocab>=1.0.0",
+    "mediavocab>=1.1.0",
     "ovos-plugin-manager>=2.8.0a1",
+    "ovos-spec-tools>=0.4.0a1",
     "ovos-utils>=0.2.1",
     "tunein>=0.1.0a1",
 ]
@@ -34,6 +35,9 @@ Homepage = "https://github.com/OpenVoiceOS/ovos-media-provider-tunein"
 
 [tool.setuptools.dynamic]
 version = { attr = "ovos_media_provider_tunein.version.__version__" }
+
+[tool.setuptools.package-data]
+ovos_media_provider_tunein = ["locale/*/*.voc"]
 
 [tool.setuptools.packages.find]
 include = ["ovos_media_provider_tunein*"]
