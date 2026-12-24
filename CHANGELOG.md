@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.1a8](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/tree/0.0.1a8) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/compare/0.0.1a7...0.0.1a8)
+
+**Merged pull requests:**
+
+- fix: search TuneIn without its name and score the results [\#11](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/pull/11) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a7](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/tree/0.0.1a7) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-tunein/compare/0.0.1a6...0.0.1a7)
