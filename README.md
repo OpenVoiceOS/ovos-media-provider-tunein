@@ -1,62 +1,84 @@
 # ovos-media-provider-tunein
 
-OVOS **MediaProvider** plugin for [TuneIn](https://tunein.com). Replaces the
-deprecated OCP search skill `ovos-skill-tunein`.
+<!-- agent-hint
+covers: what the plugin does, install, configuration, use from Python
+source: ovos_media_provider_tunein/__init__.py, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-It wraps the [`tunein`](https://github.com/TigreGotico/tunein) client, which
-emits [`mediavocab.Release`](https://github.com/TigreGotico/mediavocab) objects
-directly, and exposes TuneIn's public radio/podcast/IPTV station search to the
-OCP pipeline.
-
-## Routing
-
-| Axis | Value |
-| --- | --- |
-| `media` | `{MediaType.RADIO}` |
-| `playback_type` | `{PlaybackType.AUDIO}` |
-
-The pipeline gates this provider out of non-radio queries before paying for a
-network search.
-
-A request can name the service: "play KEXP on TuneIn". The provider searches without that name.
-The words are in `ovos_media_provider_tunein/locale/<language>/tunein.voc`. A language without
-that file uses the English one.
-
-The score compares the request with the name of the station.
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) media provider plugin searches [TuneIn](https://tunein.com) for radio stations.
+The OCP pipeline loads it and gets radio streams from it, for requests such as "play KEXP on TuneIn".
+It replaces the `ovos-skill-tunein` skill.
 
 ## Install
 
 ```bash
-pip install ovos-media-provider-tunein
+uv pip install --prerelease=allow ovos-media-provider-tunein "ovos-ocp-pipeline-plugin>=1.6.0a1"
 ```
 
-The plugin is registered under the `opm.media.provider` entry-point group as
-`tunein`. The OCP pipeline loads it in-process. There is nothing to configure.
+The `--prerelease=allow` option is necessary because this plugin, its `tunein` client and the provider support of the OCP pipeline are prereleases.
 
-### Configuration
+Run the command in the environment that runs OpenVoiceOS, then restart OpenVoiceOS.
+The log then shows `Loaded MediaProvider plugin: tunein`.
+The plugin needs internet access.
+It has no setting for an account or an API key.
 
-| Key | Default | Description |
-| --- | --- | --- |
-| `enrich` | `false` | Issue a per-station `Describe.ashx` call to populate genre, language, country, call-sign and slogan. Off by default to keep search cheap. |
+## Configuration
 
-## How it works
+The plugin works with no configuration.
+The entry point name is `tunein`, in the group `opm.media.provider`.
+To change a setting, add a `tunein` block to `mycroft.conf`:
 
-`TuneInMediaProvider.search(signals, lang)` builds a query from `signals.title`,
-calls `tunein.TuneIn.search(...)`, and returns the `mediavocab.Release` produced
-by each station's `to_release()`.
+```json
+{
+  "intents": {
+    "ovos-ocp-pipeline-plugin": {
+      "media_providers": {
+        "tunein": {
+          "enabled": true,
+          "enrich": false
+        }
+      }
+    }
+  }
+}
+```
 
-Per mediavocab axiom 8 (station identity), a TuneIn channel is a `Work` with
-`MediaType.RADIO`. The playable stream URL is a `Release` with
-`StreamMode.CONTINUOUS` (live linear broadcast). A station may expose several
-stream URLs (bitrates/protocols), each yielding its own `Release`. The OCP
-pipeline filters and ranks across providers.
+| Key | Default | Effect |
+| :--- | :--- | :--- |
+| `enabled` | `true` | `false` stops the load of this provider. |
+| `enrich` | `false` | `true` sends one more request for each station, to get its details. See [what a result holds](docs/how-it-works.md#what-a-result-holds). |
 
-## Related projects
+## Example
 
-- [OpenVoiceOS/ovos-plugin-manager](https://github.com/OpenVoiceOS/ovos-plugin-manager): loads this plugin through the `opm.media.provider` entry-point group.
-- [TigreGotico/tunein](https://github.com/TigreGotico/tunein): the TuneIn client this plugin wraps.
-- [TigreGotico/mediavocab](https://github.com/TigreGotico/mediavocab): the `Work`/`Release` vocabulary this plugin returns.
+This script calls the provider without the pipeline.
+It prints one line for each stream that the search returns.
+
+```python
+from mediavocab import MediaType, Signals
+from ovos_media_provider_tunein import TuneInMediaProvider
+
+provider = TuneInMediaProvider(config={"enrich": False})
+query = Signals(title="kexp on tunein", medium=MediaType.RADIO)
+for release in provider.search(query, lang="en-US"):
+    print(release.match_confidence, release.work.title, release.uri)
+```
+
+## Documentation
+
+| Page | What you get there |
+| :--- | :--- |
+| [How the search works](docs/how-it-works.md) | The requests that reach the provider, the score, the result and the limits |
+| [Languages](docs/languages.md) | The words that the provider reads in each language |
+| [OVOS technical manual: ovos-media](https://openvoiceos.github.io/beta-technical-manual/ovos-media/) | The media service and the media provider plugins of OpenVoiceOS |
+
+## Credits
+
+- [LeMetadatarr/tunein](https://github.com/LeMetadatarr/tunein) is the TuneIn client that does the requests.
+- [TigreGotico/mediavocab](https://github.com/TigreGotico/mediavocab) gives the `Signals` and `Release` types.
 
 ## License
 
-Apache-2.0
+[Apache-2.0](LICENSE)
