@@ -26,7 +26,11 @@ The OCP pipeline asks it in these cases:
 - The pipeline classifies the request as news.
 - The pipeline finds no media type in the request.
 
-The pipeline does not ask it for other types, such as music or movies.
+The pipeline classifies a request only as a media type that an installed provider or OCP skill serves.
+When another provider or skill serves music, the pipeline can classify a request as music.
+It does not ask this provider for that request.
+When nothing serves movies or video, the pipeline finds no media type in a request such as "play the movie alien".
+It then asks this provider.
 
 The provider reads the request title and the language.
 It does not use `supported_playback_types`, `blocked_genres`, `region` or `session_id`.
